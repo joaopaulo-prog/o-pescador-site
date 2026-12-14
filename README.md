@@ -4,6 +4,8 @@ Site institucional e catálogo de produtos da **O Pescador**, marca de massas e 
 
 Projeto pessoal de portfólio: layout, catálogo, fotos de produto e etiquetas das embalagens.
 
+🔗 **Ver o site no ar:** https://joaopaulo-prog.github.io/o-pescador-site/
+
 ## Destaques
 
 - **Responsivo:** pensado primeiro para o celular, com menu recolhível e grades que se reorganizam em telas a partir de 375 px.

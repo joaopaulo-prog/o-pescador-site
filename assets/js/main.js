@@ -9,7 +9,7 @@
     ['01','racoes-furadinha','Rações furadinha','Ração furadinha {n}',['Milho','Quatro leite','Maracujá','Beijinho','Bacon','Jaca','Alho','Banana e mel','Manga','Camarão','Panetone','Goiaba']],
     ['02','racoes-oleosas','Rações furadinha oleosas','Ração furadinha oleosa {n}',['Bacon','Alho']],
     ['03','massas','Massa para pesca','Massa {n}',[['Panetone','panetone'],['Banana e Mel','banana-e-mel'],['4 Leites','4-leites'],['Chocotone','chocotone'],['Jaca','jaca'],['Jacatone','jacatone'],['Maracujá','maracuja'],['Maracujá e Mel','maracuja-e-mel'],['Jaca e Mel','jaca-e-mel']]],
-    ['04','desidratadas','Desidratadas','{n} desidratada',['Pele de frango','Tripa de frango','Sambiquira de frango','Pele de frango vermelha','Tripa de frango vermelha']],
+    ['04','desidratadas','Desidratadas','{n} desidratada',['Pele de frango','Tripa de frango','Sambiquira de frango','Pele de frango vermelha','Tripa de frango vermelha','Sambiquira de frango vermelha']],
     ['05','nozes','Nozes','{n}',['Nozes pote 100g']],
     ['06','azedos','Azedos','Azedo de {n}',['Milho','Coco']],
     ['07','essencia-100ml','Essência 100ml','Essência {n} 100ml',ESS],
@@ -26,7 +26,7 @@
     P.push({id:massa?it[1]:cs+'-'+slug(name),name,title:tpl.replace('{n}',name),cat:cs,catName:cn,code:BASE+cc+String(i+1).padStart(2,'0'),photo:massa});
   }));
   // títulos que não seguem o modelo da categoria
-  const TIT={'desidratadas-pele-de-frango-vermelha':'Pele de frango desidratada vermelha','desidratadas-tripa-de-frango-vermelha':'Tripa de frango desidratada vermelha'};
+  const TIT={'desidratadas-pele-de-frango-vermelha':'Pele de frango desidratada vermelha','desidratadas-tripa-de-frango-vermelha':'Tripa de frango desidratada vermelha','desidratadas-sambiquira-de-frango-vermelha':'Sambiquira de frango desidratada vermelha','nozes-nozes-pote-100g':'Nozes para pesca'};
   P.forEach(p=>{if(TIT[p.id])p.title=TIT[p.id];});
   const MASSAS=P.filter(p=>p.cat==='massas');
   const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -34,13 +34,13 @@
   const tapume=p=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 600"><rect x="6" y="6" width="458" height="588" rx="28" fill="#F3E7D3" stroke="#A5844F" stroke-width="3" stroke-dasharray="14 10"/><g fill="none" stroke="#A5844F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".55"><path d="M165 190 h140 l18 40 v170 a20 20 0 0 1 -20 20 h-136 a20 20 0 0 1 -20 -20 v-170 z"/><path d="M175 190 v-22 h120 v22"/><path d="M200 300 c20-28 50-28 70 0 c-20 28-50 28-70 0 z M270 300 l22-16 v32 z"/></g><text x="235" y="480" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="28" font-weight="700" fill="#6B5432">FOTO EM BREVE</text><text x="235" y="520" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="22" fill="#8A7350">${esc(p.catName)}</text></svg>`);
   // Fotos já prontas dos produtos que não são massa (o resto segue com tapume).
   // Padrão (05/12/2026): foto sem fundo, WebP transparente 940x1200 (proporção 47:60).
-  const FOTO={'racoes-furadinha-quatro-leite':'assets/img/racao-furadinha-4-leites.webp','racoes-furadinha-milho':'assets/img/racao-furadinha-milho.webp','racoes-furadinha-maracuja':'assets/img/racao-furadinha-maracuja.webp','racoes-furadinha-bacon':'assets/img/racao-furadinha-bacon.webp','racoes-furadinha-beijinho':'assets/img/racao-furadinha-beijinho.webp','racoes-furadinha-jaca':'assets/img/racao-furadinha-jaca.webp','racoes-furadinha-banana-e-mel':'assets/img/racao-furadinha-banana-e-mel.webp','racoes-furadinha-goiaba':'assets/img/racao-furadinha-goiaba.webp','racoes-furadinha-manga':'assets/img/racao-furadinha-manga.webp','racoes-oleosas-bacon':'assets/img/racao-furadinha-oleosa-bacon.webp','racoes-oleosas-alho':'assets/img/racao-furadinha-oleosa-alho.webp','desidratadas-pele-de-frango':'assets/img/desidratada-pele-de-frango.webp','desidratadas-pele-de-frango-vermelha':'assets/img/desidratada-pele-de-frango-vermelha.webp','desidratadas-tripa-de-frango':'assets/img/desidratada-tripa-de-frango.webp','desidratadas-tripa-de-frango-vermelha':'assets/img/desidratada-tripa-de-frango-vermelha.webp'};
+  const FOTO={'racoes-furadinha-quatro-leite':'assets/img/racao-furadinha-4-leites.webp','racoes-furadinha-milho':'assets/img/racao-furadinha-milho.webp','racoes-furadinha-maracuja':'assets/img/racao-furadinha-maracuja.webp','racoes-furadinha-bacon':'assets/img/racao-furadinha-bacon.webp','racoes-furadinha-beijinho':'assets/img/racao-furadinha-beijinho.webp','racoes-furadinha-jaca':'assets/img/racao-furadinha-jaca.webp','racoes-furadinha-banana-e-mel':'assets/img/racao-furadinha-banana-e-mel.webp','racoes-furadinha-goiaba':'assets/img/racao-furadinha-goiaba.webp','racoes-furadinha-manga':'assets/img/racao-furadinha-manga.webp','racoes-furadinha-camarao':'assets/img/racao-furadinha-camarao.webp','racoes-furadinha-alho':'assets/img/racao-furadinha-alho.webp','racoes-furadinha-panetone':'assets/img/racao-furadinha-panetone.webp','racoes-oleosas-bacon':'assets/img/racao-furadinha-oleosa-bacon.webp','racoes-oleosas-alho':'assets/img/racao-furadinha-oleosa-alho.webp','desidratadas-pele-de-frango':'assets/img/desidratada-pele-de-frango.webp','desidratadas-pele-de-frango-vermelha':'assets/img/desidratada-pele-de-frango-vermelha.webp','desidratadas-tripa-de-frango':'assets/img/desidratada-tripa-de-frango.webp','desidratadas-tripa-de-frango-vermelha':'assets/img/desidratada-tripa-de-frango-vermelha.webp','desidratadas-sambiquira-de-frango':'assets/img/desidratada-sambiquira-de-frango.webp','desidratadas-sambiquira-de-frango-vermelha':'assets/img/desidratada-sambiquira-de-frango-vermelha.webp','nozes-nozes-pote-100g':'assets/img/nozes-pote-100g.webp'};
   const img=p=>p.photo
-    ?`<img class="pimg" src="assets/img/${p.id}.webp" alt="Massa para pesca O Pescador sabor ${esc(p.name)}, pacote de 1 kg" loading="lazy">`
+    ?`<img class="pimg" src="assets/img/${p.id}.webp" alt="Massa para pesca O Pescador sabor ${esc(p.name)}, pacotes de 500 g e 1 kg" loading="lazy">`
     :FOTO[p.id]
-    ?`<img class="pimg" src="${FOTO[p.id]}" alt="${esc(p.title)} O Pescador, ${p.cat==='desidratadas'?'pote':'frasco'} com etiqueta" loading="lazy">`
+    ?`<img class="pimg" src="${FOTO[p.id]}" alt="${esc(p.title)} O Pescador, ${p.cat==='desidratadas'||p.cat==='nozes'?'pote':'frasco'} com etiqueta" loading="lazy">`
     :`<img class="pimg" src="${tapume(p)}" alt="${esc(p.title)}: imagem provisória, foto em breve" loading="lazy" style="filter:none;transform:none;rotate:none">`;
-  const card=p=>`<a class="pcard" href="#produto-${p.id}">${img(p)}<div class="meta"><small>${p.photo?'O Pescador · 1 kg · validade 12 meses':'O Pescador'}</small><h3>${esc(p.title)}</h3><small>${esc(p.catName)}</small><span class="arrow"><svg><use href="#arr"/></svg></span></div></a>`;
+  const card=p=>`<a class="pcard" href="#produto-${p.id}">${img(p)}<div class="meta"><small>${p.photo?'O Pescador · 500 g e 1 kg · validade 12 meses':'O Pescador'}</small><h3>${esc(p.title)}</h3><small>${esc(p.catName)}</small><span class="arrow"><svg><use href="#arr"/></svg></span></div></a>`;
   // destaques da home (massas com foto)
   document.querySelectorAll('img[data-bag]').forEach(el=>{const p=['maracuja','chocotone','banana-e-mel','panetone','4-leites','jaca'].map(id=>P.find(x=>x.id===id))[+el.dataset.bag];el.src='assets/img/'+p.id+'.webp';el.alt='Massa O Pescador sabor '+p.name;});
 
@@ -93,7 +93,7 @@
     document.getElementById('pdName').textContent=p.title;
     document.getElementById('pdRelTitle').textContent=p.photo?'Outras massas':'Mais em '+p.catName;
     const rows=p.photo?[
-      ['Categoria',esc(p.catName)],['Apresentação','Pacote de 1 kg'],['Sabor',esc(p.name)],
+      ['Categoria',esc(p.catName)],['Apresentação','Pacotes de 500 g e 1 kg'],['Sabor',esc(p.name)],
       ['Ingredientes','Ração de peixe, farinhas especiais, essências, corante, atrativos'],
       ['Validade','12 meses a partir da data de fabricação'],
       ['Armazenamento','Manter em local seco e arejado, ao abrigo da luz solar direta'],
@@ -101,8 +101,11 @@
     ]:p.cat==='desidratadas'&&FOTO[p.id]?[
       ['Categoria',esc(p.catName)],['Produto',esc(p.title)],['Apresentação','Pote de 250 ml com 140 g'],
       ['Ingredientes',esc(p.name.replace(' vermelha',''))+' desidratada'+(p.name.includes('vermelha')?' e corante':'')],
-      ['Validade','1 ano'],['Armazenamento','Conservar em local fresco e arejado']
-    ]:['racoes-furadinha-quatro-leite','racoes-furadinha-milho','racoes-furadinha-maracuja','racoes-furadinha-bacon','racoes-furadinha-beijinho','racoes-furadinha-jaca','racoes-furadinha-banana-e-mel','racoes-furadinha-goiaba','racoes-furadinha-manga','racoes-oleosas-bacon','racoes-oleosas-alho'].includes(p.id)?[
+      ['Indicação','Peixes carnívoros'],['Validade','1 ano'],['Armazenamento','Conservar em local fresco e arejado']
+    ]:p.id==='nozes-nozes-pote-100g'?[
+      ['Categoria',esc(p.catName)],['Produto','Nozes para pesca'],['Apresentação','Pote com 100 g'],
+      ['Ingredientes','Nozes'],['Indicação','Peixes carnívoros'],['Validade','1 ano'],['Armazenamento','Conservar em local fresco e arejado']
+    ]:['racoes-furadinha-quatro-leite','racoes-furadinha-milho','racoes-furadinha-maracuja','racoes-furadinha-bacon','racoes-furadinha-beijinho','racoes-furadinha-jaca','racoes-furadinha-banana-e-mel','racoes-furadinha-goiaba','racoes-furadinha-manga','racoes-furadinha-camarao','racoes-furadinha-alho','racoes-furadinha-panetone','racoes-oleosas-bacon','racoes-oleosas-alho'].includes(p.id)?[
       ['Categoria',esc(p.catName)],['Produto',esc(p.name)],['Apresentação','Frasco PET com 140 g'],
       ['Ingredientes','Ração de peixe, farinhas especiais, essências, corante, atrativos'],
       ['Validade','1 ano'],['Armazenamento','Conservar em local fresco e arejado']
@@ -113,10 +116,10 @@
     document.getElementById('pdSpecs').innerHTML=rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('');
     document.getElementById('pdPrep').style.display=p.photo?'':'none';
     if(p.photo){
-      document.getElementById('pdLine').textContent='Massa para pesca · pacote de 1 kg · validade 12 meses';
+      document.getElementById('pdLine').textContent='Massa para pesca · pacotes de 500 g e 1 kg · validade 12 meses';
       document.getElementById('pdDesc').textContent='Massa O Pescador sabor '+p.name+', feita com ração de peixe, farinhas especiais, essências e atrativos. [Descrição de uso e diferenciais a escrever com o fabricante.]';
       document.getElementById('pdMain').innerHTML=img(p)+'<span class="note-ph">Foto montada a partir da etiqueta real</span>';
-      document.getElementById('pdChips').innerHTML=['1 kg','Validade 12 meses'].map(s=>`<span class="chip">${esc(s)}</span>`).join('');
+      document.getElementById('pdChips').innerHTML=['500 g','1 kg','Validade 12 meses'].map(s=>`<span class="chip">${esc(s)}</span>`).join('');
     }else{
       document.getElementById('pdLine').textContent=p.catName;
       document.getElementById('pdDesc').textContent=p.title+', da linha O Pescador. [Descrição, apresentação e indicação de uso a escrever com o fabricante.]';

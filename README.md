@@ -9,7 +9,7 @@ Projeto pessoal de portfólio: layout, catálogo, fotos de produto e etiquetas d
 ## Destaques
 
 - **Responsivo:** pensado primeiro para o celular, com menu recolhível e grades que se reorganizam em telas a partir de 375 px.
-- **Catálogo com 12 categorias e 81 produtos:** massas, rações furadinha (comuns e oleosas), iscas desidratadas, nozes, essências, sevas e outras. Tem filtro por categoria e página própria para cada produto, com ficha técnica e código de barras.
+- **Catálogo com 12 categorias e 82 produtos:** massas, rações furadinha (comuns e oleosas), iscas desidratadas, nozes, essências, sevas e outras. Tem filtro por categoria e página própria para cada produto, com ficha técnica e código de barras.
 - **Identidade visual própria:** faixas escuras de "noite no rio" alternadas com creme, títulos com palavra circulada à mão e assinatura manuscrita. A paleta foi tirada do logo da marca.
 - **Fotos de produto padronizadas:** imagens WebP sem fundo, no mesmo tamanho e na mesma posição em todo o catálogo.
 - **Sem dependências:** só HTML, CSS e JavaScript, sem framework e sem etapa de build.
